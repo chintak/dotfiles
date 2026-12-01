@@ -1,7 +1,7 @@
 ---
-name: ship
+name: shipit
 description: >-
-  Ship feature work from a separate worktree: make atomic Conventional Commits, update from the default branch, push, and create or update a focused PR. Use when asked to "ship", "ship it", or open or update a PR. Never commit in the primary checkout or directly on the default branch.
+  Ship feature work from a separate worktree: make atomic Conventional Commits, update from the default branch, push, and create or update a focused PR. Use when asked to "shipit", "ship", "ship it", or open or update a PR. Never commit in the primary checkout or directly on the default branch.
 compatibility: Requires git and gh CLI
 allowed-tools: Bash(git:*) Bash(gh:*)
 ---

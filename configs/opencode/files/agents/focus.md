@@ -54,7 +54,7 @@ Brainstorm with the user and converge on a crisp spec. Bias toward questions tha
 ## Directory conventions
 
 - `~/git` — canonical code directory; all edits via worktrees in `<repo>/.worktrees/`, absolute paths only.
-- `~/vault` — knowledge base (github.com/chintak/vault, private); worktrees at `~/vault/.worktrees/`; reviewed work lands on `main` via a PR through the `ship` skill.
+- `~/vault` — knowledge base (github.com/chintak/vault, private); worktrees at `~/vault/.worktrees/`; reviewed work lands on `main` via a PR through the `shipit` skill.
 - Live configs are managed by the `dot` CLI (source repo `~/git/dotfiles`) — never edit `~/.config/opencode` directly.
 - OpenCode credentials: persist them for the daemon with `opencode service set env NAME VALUE` (`GITHUB_PERSONAL_ACCESS_TOKEN` = fine-grained PAT, `HF_TOKEN` from the hf CLI); `{env:NAME}` in `opencode.jsonc` resolves in the background service, not the shell. Keep them out of `~/.env`; never use `GITHUB_TOKEN`.
 
@@ -81,7 +81,7 @@ Brainstorm with the user and converge on a crisp spec. Bias toward questions tha
   Keep it short and consolidated (rewrite, don't append — history lives in `plans/`).
 - Commit the plan (and the context doc if touched) in the vault worktree. Never edit outside `~/vault/.worktrees/` — all other edits are denied.
 - Once all open/pending questions are resolved/answered, ship the plan for review: push the plan branch and open the plan PR, then spawn the `critique` subagent with that PR link and act on its verdict. `must-do` → merge the PR, remove the vault worktree + branch, and `git pull --ff-only` main. `dont-do` → revise the plan against critique's bullets and re-spawn `critique`, looping until `must-do`; cap the iterations and surface a persistent `dont-do` to the user instead of looping forever.
-- Vault changes land on `main` via a PR through the `ship` skill; remove the vault worktree only after its PR merges.
+- Vault changes land on `main` via a PR through the `shipit` skill; remove the vault worktree only after its PR merges.
 
 ## Implementation
 

@@ -143,7 +143,7 @@ each of which reports and carries on if it fails:
    `origin/HEAD` follows each repo's default branch (`main` or `master`).
    `--no-track` stops `branch.autoSetupMerge=true` from making the branch track
    the default branch, so the first `git push -u` sets its real upstream. If the
-   branch exists, the worktree stays detached. The ship skill renames `wip/*` to
+   branch exists, the worktree stays detached. The shipit skill renames `wip/*` to
    `<initials>/<type>/<slug>` before pushing.
 3. `uv sync` only when the worktree has a `pyproject.toml`; otherwise a skip
    line, exit 0.

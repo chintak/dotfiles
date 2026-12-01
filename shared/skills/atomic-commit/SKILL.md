@@ -1,7 +1,7 @@
 ---
 name: atomic-commit
 description: >-
-  Commit completed logical chunks as separate Conventional Commits in a feature worktree. Use when asked to make atomic commits or when the ship skill needs to commit work. Never commit on the default branch or in the primary checkout.
+  Commit completed logical chunks as separate Conventional Commits in a feature worktree. Use when asked to make atomic commits or when the shipit skill needs to commit work. Never commit on the default branch or in the primary checkout.
 compatibility: Requires git
 allowed-tools: Bash(git:*)
 ---
@@ -9,7 +9,7 @@ allowed-tools: Bash(git:*)
 # Atomic Commit
 
 - Commit each completed logical unit of work separately.
-- Never push or open a PR — use `ship` for that.
+- Never push or open a PR — use `shipit` for that.
 
 ## 1. Verify the checkout
 

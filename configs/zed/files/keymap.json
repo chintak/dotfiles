@@ -2,7 +2,8 @@
   {
     "context": "Workspace",
     "bindings": {
-      "cmd-alt-shift-n": "agent::ToggleNewThreadMenu"
+      "cmd-alt-shift-n": "agent::ToggleNewThreadMenu",
+      "ctrl-`": "workspace::NewCenterTerminal"
     }
   }
 ]

@@ -83,7 +83,7 @@ setting (`disable_ai: false`) plus a fresh capture, not a `git revert`.
 
 ## Keymap
 
-**The binding below is inert while `disable_ai` is `true`** — `agent::ToggleNewThreadMenu`
+**The `cmd-alt-shift-n` binding below is inert while `disable_ai` is `true`** — `agent::ToggleNewThreadMenu`
 opens nothing when Zed's AI is off. It stays as contingency, not as a plan:
 removing it would be churn for no gain, it is what a future `disable_ai: false`
 would want, and stock binds the chord `AgentPanel`-only (see below), so the
@@ -93,18 +93,25 @@ rebind would have to come back anyway if it were dropped.
 objects ([key-bindings docs](https://zed.dev/docs/key-bindings); the stock
 bindings referenced below are in
 [`default-macos.json`](https://github.com/zed-industries/zed/blob/main/assets/keymaps/default-macos.json)).
-It ships one binding:
+It ships two bindings:
 
 ```json
 [
   {
     "context": "Workspace",
     "bindings": {
-      "cmd-alt-shift-n": "agent::ToggleNewThreadMenu"
+      "cmd-alt-shift-n": "agent::ToggleNewThreadMenu",
+      "ctrl-`": "workspace::NewCenterTerminal"
     }
   }
 ]
 ```
+
+- `ctrl-`` runs `workspace::NewCenterTerminal`, which opens a terminal as a
+  tab in the center editor pane instead of the dock. It **always opens a new
+  terminal**: no Zed action found in the 1.30.2 binary (`NewCenterTerminal`,
+  `NewTerminal`, `OpenTerminal`) is documented as "focus the existing center
+  terminal, else create one", so reuse is done by moving to the tab.
 
 - `cmd-alt-shift-n` is Zed's stock shortcut for `agent::ToggleNewThreadMenu`,
   but stock binds it **only** inside the `AgentPanel` context

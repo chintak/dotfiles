@@ -47,6 +47,7 @@ block with an editor — do not accept the output.
 | Setting | Why |
 |---------|-----|
 | `helix_mode: true` | Modal editing everywhere in Zed — selections and motions match hx, so the editor and the terminal editor agree. |
+| `which_key: { enabled: true, delay_ms: 300 }` | Shows the which-key popup listing the next keys after a partial chord (`space`, `g`, …), like hx's leader menus. Both keys are read from the Zed 1.30.2 binary's settings schema: `which_key.enabled` ("Display the which-key menu with matching bindings…", default `false`) and `which_key.delay_ms` ("Delay in milliseconds before the which-key menu appears", default `1000`). `300` is chosen to feel closer to hx's near-instant menu (judgment). While enabled, the pending-keystrokes indicator keeps showing but its binding-preview popover is disabled (same schema). |
 | `cursor_shape: block` + `cursor_blink: false` | Helix's block cursor, non-blinking so the caret doesn't pull the eye in a pane an agent is also writing to. |
 | `git.worktree_directory` = `.worktrees` | Zed creates new git worktrees in `<repo>/.worktrees/`, the same place hand-made worktrees go (the `~/git` convention). The path is relative to the repo's working directory. Because it resolves inside the project, Zed adds no project-name component; the default `../worktrees` would put them in `~/git/worktrees/<repo>/` ([all-settings](https://zed.dev/docs/reference/all-settings)). Each repo needs `.worktrees/` in its `.gitignore`. |
 | `theme.mode` / `icon_theme.mode` = `dark`, `theme.dark` `Duskfox - blurred`, `theme.light` `Dayfox - opaque` | Fox-family themes: warm, low-contrast, and they don't fight Ghostty's TokyoNight. The suffix is Zed's naming for theme variants. 1.2.1 captured a UI change from `mode: system` with `Nordfox - blurred` to `mode: dark` with `Duskfox - blurred`, so Zed stays dark whatever the OS appearance, and `theme.light` is kept but unused. |
@@ -82,7 +83,7 @@ setting (`disable_ai: false`) plus a fresh capture, not a `git revert`.
 
 ## Keymap
 
-**The binding below is inert while `disable_ai` is `true`** — `agent::ToggleNewThreadMenu`
+**The `cmd-alt-shift-n` binding below is inert while `disable_ai` is `true`** — `agent::ToggleNewThreadMenu`
 opens nothing when Zed's AI is off. It stays as contingency, not as a plan:
 removing it would be churn for no gain, it is what a future `disable_ai: false`
 would want, and stock binds the chord `AgentPanel`-only (see below), so the
@@ -92,18 +93,25 @@ rebind would have to come back anyway if it were dropped.
 objects ([key-bindings docs](https://zed.dev/docs/key-bindings); the stock
 bindings referenced below are in
 [`default-macos.json`](https://github.com/zed-industries/zed/blob/main/assets/keymaps/default-macos.json)).
-It ships one binding:
+It ships two bindings:
 
 ```json
 [
   {
     "context": "Workspace",
     "bindings": {
-      "cmd-alt-shift-n": "agent::ToggleNewThreadMenu"
+      "cmd-alt-shift-n": "agent::ToggleNewThreadMenu",
+      "ctrl-`": "workspace::NewCenterTerminal"
     }
   }
 ]
 ```
+
+- `ctrl-`` runs `workspace::NewCenterTerminal`, which opens a terminal as a
+  tab in the center editor pane instead of the dock. It **always opens a new
+  terminal**: no Zed action found in the 1.30.2 binary (`NewCenterTerminal`,
+  `NewTerminal`, `OpenTerminal`) is documented as "focus the existing center
+  terminal, else create one", so reuse is done by moving to the tab.
 
 - `cmd-alt-shift-n` is Zed's stock shortcut for `agent::ToggleNewThreadMenu`,
   but stock binds it **only** inside the `AgentPanel` context

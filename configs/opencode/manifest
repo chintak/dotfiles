@@ -1,4 +1,4 @@
-version     = 1.8.0
+version     = 1.9.0
 description = opencode — agent settings, MCP servers rendered from shared/mcp.json, herdr TUI loader, agents, shared skills + AGENTS.md
 file        = AGENTS.md|~/.config/opencode/AGENTS.md
 file        = opencode.jsonc|~/.config/opencode/opencode.jsonc

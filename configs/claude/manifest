@@ -1,4 +1,4 @@
-version     = 1.1.0
+version     = 1.2.0
 description = Claude Code — CLAUDE.md (imports shared AGENTS.md), agents, shared skills, user-scope MCP servers rendered from shared/mcp.json
 file        = CLAUDE.md|~/.claude/CLAUDE.md
 file        = AGENTS.md|~/.claude/AGENTS.md

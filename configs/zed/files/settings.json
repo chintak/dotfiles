@@ -34,7 +34,12 @@
   "gutter": {
     "min_line_number_digits": 2
   },
-  "horizontal_scroll_margin": 99.0,
+  "horizontal_scroll_margin": 0.0,
+  "scrollbar": {
+    "axes": {
+      "horizontal": false
+    }
+  },
   "vertical_scroll_margin": 99.0,
   "cursor_shape": "block",
   "cursor_blink": false,

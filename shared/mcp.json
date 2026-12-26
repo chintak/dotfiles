@@ -1,12 +1,13 @@
 {
-  "//": "Single source for MCP servers. Run shared/render-mcp.py after editing; it rewrites the generated block in configs/opencode/files/opencode.jsonc and configs/claude/files/mcp.json. Fields: command (stdio argv) | url (remote); bearer = env var holding an Authorization Bearer token; env = {VAR: VAR} passed through; only = [opencode|claude] to restrict targets; comment = rendered above the opencode entry.",
+  "//": "Single source for MCP servers. Run shared/render-mcp.py after editing; it rewrites the generated block in configs/opencode/files/opencode.jsonc and configs/claude/files/mcp.json. Fields: command (stdio argv) | url (remote); bearer = env var holding an Authorization Bearer token; env = {VAR: VAR} passed through; protocol = OpenCode MCP protocol negotiation (legacy | auto | 2026-07-28), ignored by Claude; only = [opencode|claude] to restrict targets; comment = rendered above the opencode entry.",
   "servers": {
     "roblox-studio": {
       "command": ["/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"]
     },
     "alphaxiv": {
-      "comment": "arXiv paper search/reading, PDF Q&A, researcher lookup. OAuth 2.1: sign in via /mcps (OpenCode) or /mcp (Claude Code) on first use.",
-      "url": "https://api.alphaxiv.org/mcp/v1"
+      "comment": "arXiv paper search/reading, PDF Q&A, researcher lookup. OAuth 2.1: sign in via /mcps (OpenCode) or /mcp (Claude Code) on first use. Server speaks MCP up to 2025-11-25 and rejects the 2026-07-28 probe header, so OpenCode pins the legacy handshake.",
+      "url": "https://api.alphaxiv.org/mcp/v1",
+      "protocol": "legacy"
     },
     "huggingface": {
       "comment": "HuggingFace models/datasets/spaces search, model cards, HF daily papers. Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this as a claude.ai connector.",

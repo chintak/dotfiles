@@ -17,10 +17,13 @@
         ]
       },
       // arXiv paper search/reading, PDF Q&A, researcher lookup. OAuth 2.1: sign
-      // in via /mcps (OpenCode) or /mcp (Claude Code) on first use.
+      // in via /mcps (OpenCode) or /mcp (Claude Code) on first use. Server
+      // speaks MCP up to 2025-11-25 and rejects the 2026-07-28 probe header, so
+      // OpenCode pins the legacy handshake.
       "alphaxiv": {
         "type": "remote",
-        "url": "https://api.alphaxiv.org/mcp/v1"
+        "url": "https://api.alphaxiv.org/mcp/v1",
+        "protocol": "legacy"
       },
       // HuggingFace models/datasets/spaces search, model cards, HF daily papers.
       // Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from

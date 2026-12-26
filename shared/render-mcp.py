@@ -35,6 +35,8 @@ def opencode_server(s):
         if "bearer" in s:
             out["oauth"] = False
             out["headers"] = {"Authorization": "Bearer {env:%s}" % s["bearer"]}
+    if "protocol" in s:
+        out["protocol"] = s["protocol"]
     return out
 
 

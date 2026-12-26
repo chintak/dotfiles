@@ -8,8 +8,10 @@ owns and stays independent.
   settings. LSP + formatters are on, and the `do` agent's worktrees go in
   `.worktrees/`. The `mcp` block between the BEGIN/END markers is
   **generated** from `shared/mcp.json` by `shared/render-mcp.py`. It
-  contains Roblox Studio (local), alphaxiv (remote, OAuth via `/mcps`),
-  HuggingFace and **github** (remote, `oauth: false` + Bearer
+  contains Roblox Studio (local), alphaxiv (remote, OAuth via `/mcps`,
+  pinned to `protocol: legacy` because the server rejects OpenCode's
+  2026-07-28 negotiation probe), HuggingFace and **github** (remote,
+  `oauth: false` + Bearer
   `{env:HF_TOKEN}` / `{env:GITHUB_PERSONAL_ACCESS_TOKEN}`), and Exa (local,
   `{env:EXA_API_KEY}`). See **Environment & secrets** below.
 - `files/tui.jsonc` → `~/.config/opencode/tui.jsonc`: loads the herdr TUI

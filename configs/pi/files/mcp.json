@@ -1,0 +1,24 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "roblox-studio": {
+      "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP",
+      "args": []
+    },
+    "alphaxiv": {
+      "url": "https://api.alphaxiv.org/mcp/v1"
+    },
+    "huggingface": {
+      "url": "https://huggingface.co/mcp",
+      "headers": {
+        "Authorization": "!$HOME/.config/dot/pi/bin/mcp-bearer.sh HF_TOKEN"
+      }
+    },
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "!$HOME/.config/dot/pi/bin/mcp-bearer.sh GITHUB_PERSONAL_ACCESS_TOKEN"
+      }
+    }
+  }
+}

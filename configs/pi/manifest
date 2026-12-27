@@ -1,0 +1,11 @@
+version     = 1.0.0
+description = pi — AGENTS.md, subagent extension + agents, shared skills, MCP servers rendered from shared/mcp.json
+file        = AGENTS.md|~/.pi/agent/AGENTS.md
+file        = agents|~/.pi/agent/agents
+file        = skills/atomic-commit|~/.pi/agent/skills/atomic-commit
+file        = skills/hf-cli|~/.pi/agent/skills/hf-cli
+file        = skills/shipit|~/.pi/agent/skills/shipit
+file        = extensions/subagent|~/.pi/agent/extensions/subagent
+file        = mcp.json|~/.pi/agent/mcp.json
+file        = bin|~/.config/dot/pi/bin
+file@mac-work = mcp-work.json|~/.pi/agent/mcp.json

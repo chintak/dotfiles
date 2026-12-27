@@ -17,7 +17,7 @@
         ]
       },
       // arXiv paper search/reading, PDF Q&A, researcher lookup. OAuth 2.1: sign
-      // in via /mcps (OpenCode) or /mcp (Claude Code) on first use. Server
+      // in via /mcps (OpenCode) or /mcp (Claude Code, pi) on first use. Server
       // speaks MCP up to 2025-11-25 and rejects the 2026-07-28 probe header, so
       // OpenCode pins the legacy handshake.
       "alphaxiv": {
@@ -28,7 +28,8 @@
       // HuggingFace models/datasets/spaces search, model cards, HF daily papers.
       // Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from
       // ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this
-      // as a claude.ai connector.
+      // as a claude.ai connector; pi has no connector, so it reads the same
+      // server over MCP.
       "huggingface": {
         "type": "remote",
         "url": "https://huggingface.co/mcp",
@@ -51,7 +52,8 @@
       },
       // Exa semantic web search for trend signals (blogs, launches, X threads).
       // EXA_API_KEY is static in ~/.env. Claude Code gets this as a claude.ai
-      // connector.
+      // connector; pi already has the Exa extension (websearch/webfetch tools),
+      // so this MCP stays OpenCode-only.
       "exa": {
         "type": "local",
         "command": [

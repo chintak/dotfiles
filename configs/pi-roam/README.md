@@ -21,15 +21,26 @@ skips it on a machine where Pi Roam isn't installed (state
   thing at Global, kept in step with the file by the mcp plugin.
   **Generated** by `shared/render-mcp.py`; don't edit it. The file is a
   closed root with `mcpServers` only, and the plugin refuses
-  `headers`/`oauth`/`env` (entries are `url`, or `command` + `args`), so
-  the renderer drops the dotfile bearer tokens on this target:
+  `headers`/`oauth`/`env` (entries are `url`, or `command` + `args`):
   - `roblox-studio` — stdio program (the Roblox Studio app on this Mac).
   - `alphaxiv` — HTTP, OAuth sign-in through the server's Sign in card in
     the app.
-  - `huggingface` — HTTP, connects anonymously (no bearer on this route).
-  - `github` — HTTP, OAuth sign-in through the server's Sign in card.
+  - `huggingface`, `github` — stdio bridge: `npx mcp-remote <url>
+    --header-command ~/.config/dot/pi-roam/bin/mcp-headers.sh VAR
+    --no-oauth`. Pi's own `mcp.json` refuses headers, and GitHub's OAuth
+    server (`github.com/login/oauth`) has no dynamic client registration,
+    so the github Sign in card fails; the bridge adds the bearer from
+    `mcp-bearer.sh` (env → keychain `dot-mcp-VAR` → OpenCode daemon env)
+    instead. Needs `npx` on the server's PATH.
   `mac-work` gets `mcp-work.json` (`{"mcpServers": {}}`), like opencode,
   Claude Code and pi.
+- `files/bin/` → `~/.config/dot/pi-roam/bin/`
+  - `mcp-bearer.sh VAR` prints `Bearer <token>`; the same lookup as the pi
+    and Claude Code helpers. On a Pi-Roam-only machine:
+    `security add-generic-password -U -a "$USER" -s
+    dot-mcp-GITHUB_PERSONAL_ACCESS_TOKEN -w`.
+  - `mcp-headers.sh VAR` is the `--header-command` for mcp-remote: prints
+    `Authorization: Bearer <token>` for `VAR`.
 - `when` (manifest) — `mac` only in practice (Pi Roam's app is
   `/Applications/Pi Roam.app` or `~/Applications/Pi Roam.app`); the path
   `~/.config/pi/server/default` uses the Pi name `default` as

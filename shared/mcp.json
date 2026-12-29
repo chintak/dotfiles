@@ -1,5 +1,5 @@
 {
-  "//": "Single source for MCP servers. Run shared/render-mcp.py after editing; it rewrites the generated block in configs/opencode/files/opencode.jsonc, and configs/claude/files/mcp.json, configs/pi/files/mcp.json, configs/pi-roam/files/mcp.json. Fields: command (stdio argv) | url (remote); bearer = env var holding an Authorization Bearer token (dropped for pi-roam, whose own mcp.json refuses headers: its servers sign in with OAuth in the app or connect anonymously); env = {VAR: VAR} passed through; protocol = OpenCode MCP protocol negotiation (legacy | auto | 2026-07-28), ignored by Claude, pi and pi-roam; only = [opencode|claude|pi|pi-roam] to restrict targets; comment = rendered above the opencode entry.",
+  "//": "Single source for MCP servers. Run shared/render-mcp.py after editing; it rewrites the generated block in configs/opencode/files/opencode.jsonc, and configs/claude/files/mcp.json, configs/pi/files/mcp.json, configs/pi-roam/files/mcp.json. Fields: command (stdio argv) | url (remote); bearer = env var holding an Authorization Bearer token; env = {VAR: VAR} passed through; protocol = OpenCode MCP protocol negotiation (legacy | auto | 2026-07-28), ignored by Claude, pi and pi-roam; only = [opencode|claude|pi|pi-roam] to restrict targets; comment = rendered above the opencode entry; pi_roam = {command: [...]} to override what pi-roam renders — Pi's own mcp.json refuses headers, so bearer servers there are bridged over stdio (mcp-remote adds an Authorization header from pi-roam's mcp-headers.sh, keeping the token out of the file and the process arguments).",
   "servers": {
     "roblox-studio": {
       "command": ["/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"]
@@ -10,15 +10,21 @@
       "protocol": "legacy"
     },
     "huggingface": {
-      "comment": "HuggingFace models/datasets/spaces search, model cards, HF daily papers. Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this as a claude.ai connector; pi has no connector, so it reads the same server over MCP; Pi Roam reads it anonymously (its own mcp.json refuses headers).",
+      "comment": "HuggingFace models/datasets/spaces search, model cards, HF daily papers. Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this as a claude.ai connector; pi has no connector, so it reads the same server over MCP. Pi Roam's own mcp.json refuses headers, so pi-roam bridges it over stdio: mcp-remote with mcp-headers.sh adding the HF_TOKEN bearer.",
       "url": "https://huggingface.co/mcp",
       "bearer": "HF_TOKEN",
-      "only": ["opencode", "pi", "pi-roam"]
+      "only": ["opencode", "pi", "pi-roam"],
+      "pi_roam": {
+        "command": ["/bin/sh", "-c", "exec npx -y mcp-remote https://huggingface.co/mcp --header-command \"$HOME/.config/dot/pi-roam/bin/mcp-headers.sh HF_TOKEN\" --no-oauth"]
+      }
     },
     "github": {
-      "comment": "GitHub repos/issues/PRs. Fine-grained PAT in GITHUB_PERSONAL_ACCESS_TOKEN, GitHub's documented remote pattern. Do NOT use GITHUB_TOKEN (the gh CLI gho_ token): unsupported, expires, and a documented 401 cause. Pi Roam signs in with OAuth in the app (its own mcp.json refuses headers).",
+      "comment": "GitHub repos/issues/PRs. Fine-grained PAT in GITHUB_PERSONAL_ACCESS_TOKEN, GitHub's documented remote pattern. Do NOT use GITHUB_TOKEN (the gh CLI gho_ token): unsupported, expires, and a documented 401 cause. Pi Roam's own mcp.json refuses headers and GitHub's OAuth server (github.com/login/oauth) has no dynamic client registration, so its Sign in card fails; pi-roam bridges it over stdio: mcp-remote with mcp-headers.sh adding the PAT bearer.",
       "url": "https://api.githubcopilot.com/mcp/",
-      "bearer": "GITHUB_PERSONAL_ACCESS_TOKEN"
+      "bearer": "GITHUB_PERSONAL_ACCESS_TOKEN",
+      "pi_roam": {
+        "command": ["/bin/sh", "-c", "exec npx -y mcp-remote https://api.githubcopilot.com/mcp/ --header-command \"$HOME/.config/dot/pi-roam/bin/mcp-headers.sh GITHUB_PERSONAL_ACCESS_TOKEN\" --no-oauth"]
+      }
     },
     "exa": {
       "comment": "Exa semantic web search for trend signals (blogs, launches, X threads). EXA_API_KEY is static in ~/.env. Claude Code gets this as a claude.ai connector; pi already has the Exa extension (websearch/webfetch tools), so this MCP stays OpenCode-only.",

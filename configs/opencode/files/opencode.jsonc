@@ -30,8 +30,9 @@
       // Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from
       // ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this
       // as a claude.ai connector; pi has no connector, so it reads the same
-      // server over MCP; Pi Roam reads it anonymously (its own mcp.json refuses
-      // headers).
+      // server over MCP. Pi Roam's own mcp.json refuses headers, so pi-roam
+      // bridges it over stdio: mcp-remote with mcp-headers.sh adding the
+      // HF_TOKEN bearer.
       "huggingface": {
         "type": "remote",
         "url": "https://huggingface.co/mcp",
@@ -43,8 +44,10 @@
       // GitHub repos/issues/PRs. Fine-grained PAT in
       // GITHUB_PERSONAL_ACCESS_TOKEN, GitHub's documented remote pattern. Do NOT
       // use GITHUB_TOKEN (the gh CLI gho_ token): unsupported, expires, and a
-      // documented 401 cause. Pi Roam signs in with OAuth in the app (its own
-      // mcp.json refuses headers).
+      // documented 401 cause. Pi Roam's own mcp.json refuses headers and
+      // GitHub's OAuth server (github.com/login/oauth) has no dynamic client
+      // registration, so its Sign in card fails; pi-roam bridges it over stdio:
+      // mcp-remote with mcp-headers.sh adding the PAT bearer.
       "github": {
         "type": "remote",
         "url": "https://api.githubcopilot.com/mcp/",

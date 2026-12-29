@@ -21,10 +21,16 @@ installs alone on a new machine.
     keychain `dot-mcp-VAR` → the OpenCode daemon env, if installed.
   - pi: an `Authorization` header value `!~/.../pi/bin/mcp-bearer.sh VAR`
     (pi runs `!command` values through the shell and uses stdout); same lookup.
-  - pi-roam: dropped. Its own `mcp.json` (Pi's `pi-file-config.ts`) refuses
-    `headers`/`oauth`/`env` and takes `url` or `command`/`args` only, so
-    `alphaxiv` and `github` ask for an OAuth sign-in in the app and
-    `huggingface` connects anonymously.
+  - pi-roam: bridged over stdio. Its own `mcp.json` (Pi's `pi-file-config.ts`)
+    refuses `headers`/`oauth`/`env` and takes `url` or `command`/`args` only,
+    and GitHub's OAuth server has no dynamic client registration — so a
+    bearer server renders as `npx mcp-remote … --header-command
+    ~/.config/dot/pi-roam/bin/mcp-headers.sh VAR --no-oauth`: the header comes
+    from pi-roam's `mcp-bearer.sh` (same env → keychain → OpenCode daemon
+    lookup), never the file or the process arguments.
+- `pi_roam`: `{command: [...]}` override of what the pi-roam target renders
+  (the stdio bridge above); a server without it renders `url` or
+  `command`/`args`.
 - `env`: `{VAR: VAR}` passthrough (`{env:VAR}` in OpenCode, `${VAR}` in pi).
 - `only`: limit a server to some targets. `huggingface` is
   `opencode`+`pi`+`pi-roam` (Claude Code gets it as a claude.ai connector),

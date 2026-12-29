@@ -683,11 +683,13 @@ because that file is runtime state and can't be symlinked.
 `when` gate skips it where the app isn't installed (`Pi Roam.app` in
 `/Applications` or `~/Applications`, or `~/Library/Application Support/Pi/runtime`).
 It installs the shared `AGENTS.md` as `~/.config/pi/AGENTS.md`, the shared
-skills into `~/.config/pi/skills/`, and rendered MCP servers as This Pi's
-own `mcp.json` (`~/.config/pi/server/default/mcp.json`). That file refuses
-`headers`/`oauth`/`env`, so bearer tokens are dropped there — `alphaxiv`
-and `github` sign in with OAuth in the app, `huggingface` connects
-anonymously.
+skills into `~/.config/pi/skills/`, rendered MCP servers as This Pi's own
+`mcp.json` (`~/.config/pi/server/default/mcp.json`), and the bridge helpers
+in `~/.config/dot/pi-roam/bin/`. That file refuses `headers`/`oauth`/`env`,
+so `github` and `huggingface` are bridged over stdio (`npx mcp-remote` +
+`mcp-headers.sh`, tokens from the same env → keychain → OpenCode daemon
+lookup); `github`'s OAuth card can't work because GitHub's OAuth server has
+no dynamic client registration. `alphaxiv` signs in with OAuth in the app.
 
 All four get `AGENTS.md`, skills, and MCP servers from one source in
 `shared/` (see `shared/README.md`). `test/shared-sync.zsh` fails on drift.

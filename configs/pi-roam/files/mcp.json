@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "roblox-studio": {
+      "command": "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP",
+      "args": []
+    },
+    "alphaxiv": {
+      "url": "https://api.alphaxiv.org/mcp/v1"
+    },
+    "huggingface": {
+      "url": "https://huggingface.co/mcp"
+    },
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}

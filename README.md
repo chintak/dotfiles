@@ -147,10 +147,12 @@ zed
 
 `dot init --profile mac-personal` installs them in order, expanding each config's
 `requires` first and skipping any whose `platform` doesn't match this host
-(so `brewfile` — macOS casks — never lands on a headless box). Three
-profiles ship: `mac-personal` (the full daily driver, 13 configs), `mac-work`
-(the same environment minus `zed` — 12 configs — where opencode and claude install
-their `file@mac-work` variants without MCP servers), and `server` (headless).
+(so `brewfile` — macOS casks — never lands on a headless box) or whose `when`
+condition fails (so `pi-roam` only lands where the Pi Roam app is installed).
+Three profiles ship: `mac-personal` (the full daily driver, 18 configs),
+`mac-work` (the same environment minus `zed` — 16 configs — where opencode,
+Claude Code, pi and pi-roam install their `file@mac-work` variants without
+MCP servers), and `server` (headless).
 
 There is deliberately **no `ios` profile**: the phone (Termius) doesn't run
 `dot`; it SSHes into a host that already has a profile. The glyph-free
@@ -265,6 +267,7 @@ file        = config|~/.config/ghostty/config
 | `file@<profile>` | no | per-profile variant of the file list: replaces the `file` entry with the same `src` (else the same target), or adds a profile-only file |
 | `requires` | no | comma-separated config names applied first |
 | `platform` | no | `mac` / `linux` / `any` (default `any`) |
+| `when` | no | one shell command; the config applies only while it exits 0 (`dot status` shows `inapplicable`, `dot apply` warns and skips) |
 | `post_apply` | no | one command run after the config is (re)installed |
 
 Targets support `~` and `${VAR}` expansion. `post_apply` is deliberately the
@@ -658,8 +661,8 @@ no `sudo`, identical on every machine: `uv tool install <name>`.
 
 **`Pi`** — a coding agent. Docs ship with the install:
 `/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/README.md`,
-or `pi --help`. It deliberately has **no MCP** — instead you give it CLI
-tools with READMEs ("skills") or extensions.
+or `pi --help`. You give it CLI tools with READMEs ("skills") or
+extensions, and it reads the shared MCP servers from `~/.pi/agent/mcp.json`.
 
 **`OpenCode`** — an open-source coding agent
 ([docs](https://opencode.ai/docs)). Supports LSP, formatters, plugins, and
@@ -676,7 +679,17 @@ import), ports of the same four agents, and the shared skills. It also
 registers user-scope MCP servers into `~/.claude.json` with a post_apply,
 because that file is runtime state and can't be symlinked.
 
-Both agents get `AGENTS.md`, skills, and MCP servers from one source in
+**`Pi Roam`** — the Pi app. The `pi-roam` config is optional: a manifest
+`when` gate skips it where the app isn't installed (`Pi Roam.app` in
+`/Applications` or `~/Applications`, or `~/Library/Application Support/Pi/runtime`).
+It installs the shared `AGENTS.md` as `~/.config/pi/AGENTS.md`, the shared
+skills into `~/.config/pi/skills/`, and rendered MCP servers as This Pi's
+own `mcp.json` (`~/.config/pi/server/default/mcp.json`). That file refuses
+`headers`/`oauth`/`env`, so bearer tokens are dropped there — `alphaxiv`
+and `github` sign in with OAuth in the app, `huggingface` connects
+anonymously.
+
+All four get `AGENTS.md`, skills, and MCP servers from one source in
 `shared/` (see `shared/README.md`). `test/shared-sync.zsh` fails on drift.
 
 ### Roblox

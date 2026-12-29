@@ -17,9 +17,10 @@
         ]
       },
       // arXiv paper search/reading, PDF Q&A, researcher lookup. OAuth 2.1: sign
-      // in via /mcps (OpenCode) or /mcp (Claude Code, pi) on first use. Server
-      // speaks MCP up to 2025-11-25 and rejects the 2026-07-28 probe header, so
-      // OpenCode pins the legacy handshake.
+      // in via /mcps (OpenCode) or /mcp (Claude Code, pi) on first use, and via
+      // the server's Sign in card in Pi Roam. Server speaks MCP up to 2025-11-25
+      // and rejects the 2026-07-28 probe header, so OpenCode pins the legacy
+      // handshake.
       "alphaxiv": {
         "type": "remote",
         "url": "https://api.alphaxiv.org/mcp/v1",
@@ -29,7 +30,8 @@
       // Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from
       // ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this
       // as a claude.ai connector; pi has no connector, so it reads the same
-      // server over MCP.
+      // server over MCP; Pi Roam reads it anonymously (its own mcp.json refuses
+      // headers).
       "huggingface": {
         "type": "remote",
         "url": "https://huggingface.co/mcp",
@@ -41,7 +43,8 @@
       // GitHub repos/issues/PRs. Fine-grained PAT in
       // GITHUB_PERSONAL_ACCESS_TOKEN, GitHub's documented remote pattern. Do NOT
       // use GITHUB_TOKEN (the gh CLI gho_ token): unsupported, expires, and a
-      // documented 401 cause.
+      // documented 401 cause. Pi Roam signs in with OAuth in the app (its own
+      // mcp.json refuses headers).
       "github": {
         "type": "remote",
         "url": "https://api.githubcopilot.com/mcp/",

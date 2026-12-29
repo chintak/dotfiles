@@ -1,22 +1,22 @@
 {
-  "//": "Single source for MCP servers. Run shared/render-mcp.py after editing; it rewrites the generated block in configs/opencode/files/opencode.jsonc, configs/claude/files/mcp.json, and configs/pi/files/mcp.json. Fields: command (stdio argv) | url (remote); bearer = env var holding an Authorization Bearer token; env = {VAR: VAR} passed through; protocol = OpenCode MCP protocol negotiation (legacy | auto | 2026-07-28), ignored by Claude and pi; only = [opencode|claude|pi] to restrict targets; comment = rendered above the opencode entry.",
+  "//": "Single source for MCP servers. Run shared/render-mcp.py after editing; it rewrites the generated block in configs/opencode/files/opencode.jsonc, and configs/claude/files/mcp.json, configs/pi/files/mcp.json, configs/pi-roam/files/mcp.json. Fields: command (stdio argv) | url (remote); bearer = env var holding an Authorization Bearer token (dropped for pi-roam, whose own mcp.json refuses headers: its servers sign in with OAuth in the app or connect anonymously); env = {VAR: VAR} passed through; protocol = OpenCode MCP protocol negotiation (legacy | auto | 2026-07-28), ignored by Claude, pi and pi-roam; only = [opencode|claude|pi|pi-roam] to restrict targets; comment = rendered above the opencode entry.",
   "servers": {
     "roblox-studio": {
       "command": ["/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"]
     },
     "alphaxiv": {
-      "comment": "arXiv paper search/reading, PDF Q&A, researcher lookup. OAuth 2.1: sign in via /mcps (OpenCode) or /mcp (Claude Code, pi) on first use. Server speaks MCP up to 2025-11-25 and rejects the 2026-07-28 probe header, so OpenCode pins the legacy handshake.",
+      "comment": "arXiv paper search/reading, PDF Q&A, researcher lookup. OAuth 2.1: sign in via /mcps (OpenCode) or /mcp (Claude Code, pi) on first use, and via the server's Sign in card in Pi Roam. Server speaks MCP up to 2025-11-25 and rejects the 2026-07-28 probe header, so OpenCode pins the legacy handshake.",
       "url": "https://api.alphaxiv.org/mcp/v1",
       "protocol": "legacy"
     },
     "huggingface": {
-      "comment": "HuggingFace models/datasets/spaces search, model cards, HF daily papers. Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this as a claude.ai connector; pi has no connector, so it reads the same server over MCP.",
+      "comment": "HuggingFace models/datasets/spaces search, model cards, HF daily papers. Bearer HF_TOKEN, persisted for the daemon from the hf CLI, not from ~/.env. Header auth avoids anonymous rate limits. Claude Code gets this as a claude.ai connector; pi has no connector, so it reads the same server over MCP; Pi Roam reads it anonymously (its own mcp.json refuses headers).",
       "url": "https://huggingface.co/mcp",
       "bearer": "HF_TOKEN",
-      "only": ["opencode", "pi"]
+      "only": ["opencode", "pi", "pi-roam"]
     },
     "github": {
-      "comment": "GitHub repos/issues/PRs. Fine-grained PAT in GITHUB_PERSONAL_ACCESS_TOKEN, GitHub's documented remote pattern. Do NOT use GITHUB_TOKEN (the gh CLI gho_ token): unsupported, expires, and a documented 401 cause.",
+      "comment": "GitHub repos/issues/PRs. Fine-grained PAT in GITHUB_PERSONAL_ACCESS_TOKEN, GitHub's documented remote pattern. Do NOT use GITHUB_TOKEN (the gh CLI gho_ token): unsupported, expires, and a documented 401 cause. Pi Roam signs in with OAuth in the app (its own mcp.json refuses headers).",
       "url": "https://api.githubcopilot.com/mcp/",
       "bearer": "GITHUB_PERSONAL_ACCESS_TOKEN"
     },

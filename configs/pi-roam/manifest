@@ -1,0 +1,9 @@
+version     = 1.0.0
+description = pi-roam — AGENTS.md, shared skills, MCP servers as Pi Roam's own mcp.json (skipped unless Pi Roam is installed)
+when        = test -d "/Applications/Pi Roam.app" || test -d "$HOME/Applications/Pi Roam.app" || test -d "$HOME/Library/Application Support/Pi/runtime"
+file        = AGENTS.md|~/.config/pi/AGENTS.md
+file        = skills/atomic-commit|~/.config/pi/skills/atomic-commit
+file        = skills/hf-cli|~/.config/pi/skills/hf-cli
+file        = skills/shipit|~/.config/pi/skills/shipit
+file        = mcp.json|~/.config/pi/server/default/mcp.json
+file@mac-work = mcp-work.json|~/.config/pi/server/default/mcp.json

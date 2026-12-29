@@ -179,6 +179,11 @@ apply_config() {
     warn "$name: skipped (platform=$plat, host=$(host_platform))"; return 0
   fi
 
+  local when; when="$(mget "$mf" when)"
+  if [[ -n "$when" ]] && ! eval "$when" >/dev/null 2>&1; then
+    warn "$name: skipped (when condition not met)"; return 0
+  fi
+
   local req
   for req in $(mget "$mf" requires | tr ',' ' '); do
     [[ -z "$req" ]] && continue
@@ -286,6 +291,8 @@ config_state() { # <name> -> ok|not-installed|broken|drifted|modified|stale|inap
   local avail; avail="$(mget "$mf" version)"
   local plat; plat="$(mget "$mf" platform)"
   [[ -n "$plat" && "$plat" != "any" && "$plat" != "$(host_platform)" ]] && { echo inapplicable; return; }
+  local when; when="$(mget "$mf" when)"
+  [[ -n "$when" ]] && ! eval "$when" >/dev/null 2>&1 && { echo inapplicable; return; }
 
   local rec; rec="$(lock_get "$name")"
   [[ -z "$rec" ]] && { echo not-installed; return; }
@@ -368,6 +375,7 @@ cmd_info() {
   printf '%s%s%s  %s\n' "$B" "$n" "$R" "$(mget "$mf" description)"
   printf '  version   %s\n  platform  %s\n  state     %s\n' \
     "$(mget "$mf" version)" "$(mget "$mf" platform)" "$(config_state "$n")"
+  local cond; cond="$(mget "$mf" when)"; [[ -n "$cond" ]] && printf '  when      %s\n' "$cond"
   local prof; prof="$(host_profile)"
   [[ -n "$prof" ]] && printf '  profile   %s\n' "$prof"
   local r; r="$(mget "$mf" requires)"; [[ -n "$r" ]] && printf '  requires  %s\n' "$r"

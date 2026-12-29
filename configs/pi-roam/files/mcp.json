@@ -8,10 +8,18 @@
       "url": "https://api.alphaxiv.org/mcp/v1"
     },
     "huggingface": {
-      "url": "https://huggingface.co/mcp"
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "exec npx -y mcp-remote https://huggingface.co/mcp --header-command \"$HOME/.config/dot/pi-roam/bin/mcp-headers.sh HF_TOKEN\" --no-oauth"
+      ]
     },
     "github": {
-      "url": "https://api.githubcopilot.com/mcp/"
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "exec npx -y mcp-remote https://api.githubcopilot.com/mcp/ --header-command \"$HOME/.config/dot/pi-roam/bin/mcp-headers.sh GITHUB_PERSONAL_ACCESS_TOKEN\" --no-oauth"
+      ]
     }
   }
 }

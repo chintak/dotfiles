@@ -86,8 +86,13 @@ def render_pi(servers):
 
 def pi_roam_server(s):
     # Pi Roam's own mcp.json (pi-file-config.ts): a closed root with mcpServers only, refusing
-    # headers/oauth/env. Bearer tokens are dropped: github and alphaxiv sign in with OAuth in the
-    # app, huggingface connects anonymously; protocol/timeout are kept but not applied.
+    # headers/oauth/env. A server with a `pi_roam` override renders that argv instead — the stdio
+    # mcp-remote bridge that adds a bearer header from pi-roam's mcp-headers.sh. Otherwise bearer
+    # tokens are dropped: alphaxiv (and anything else HTTP) signs in with OAuth in the app, or
+    # connects anonymously; protocol/timeout are kept but not applied.
+    if "pi_roam" in s:
+        argv = s["pi_roam"]["command"]
+        return {"command": argv[0], "args": argv[1:]}
     if "command" in s:
         return {"command": s["command"][0], "args": s["command"][1:]}
     return {"url": s["url"]}

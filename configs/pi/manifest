@@ -1,4 +1,4 @@
-version     = 1.0.0
+version     = 1.1.0
 description = pi — AGENTS.md, subagent extension + agents, shared skills, MCP servers rendered from shared/mcp.json
 file        = AGENTS.md|~/.pi/agent/AGENTS.md
 file        = agents|~/.pi/agent/agents
